@@ -1,9 +1,9 @@
 ---
-name: anti-slop-design
+name: anti-slop-ui
 description: Design simpler web interfaces and critique generic, wordy, or overbuilt designs. Use for new pages, redesigns, and reviews of existing interfaces, including AI-generated designs.
 ---
 
-# Anti-slop design
+# Anti-slop UI
 
 Put the task first. Question what the interface makes people read, interpret, or do before they get what they came for.
 
