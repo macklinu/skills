@@ -34,9 +34,11 @@ Prefer library constructors and combinators over manually assembling Effect valu
 
 Use `Schema.optionalKey` for absent keys and `Schema.optional` when explicit `undefined` belongs in the contract. Accept `null` only when it is a real boundary value. Keep normalized domain fields required and apply defaults during decoding or construction instead of weakening the domain type.
 
-Decode unknown boundary input with `Schema.decodeUnknownEffect`. For recoverable construction, `schema.makeEffect` validates the decoded/type-side representation and applies constructor defaults; it does not decode encoded input. Reserve throwing `schema.make` for trusted construction.
+Decode unknown boundary input with `Schema.decodeUnknownEffect`. Choose a pure decoder only when decoding is service-free and its failure policy fits: throwing, explicit failure, or intentionally discarded mismatch details.
 
-Construction failures use `SchemaIssue.Issue`; boundary decoding uses `Schema.SchemaError`. Choose a pure decoder only when decoding is service-free and its failure policy fits: throwing, explicit failure, or intentionally discarded mismatch details.
+Keep schema definitions at module scope. Inline every `Schema.decodeUnknown*` call at its use site, applying the decoder directly to the input: `Schema.decodeUnknownEffect(User)(input)`. Do not assign the curried decoder to a separate binding.
+
+For recoverable construction, `schema.makeEffect` validates the decoded/type-side representation and applies constructor defaults; it does not decode encoded input. Reserve throwing `schema.make` for trusted construction. Construction failures use `SchemaIssue.Issue`; boundary decoding uses `Schema.SchemaError`.
 
 ## Internal states and boundary variants
 
